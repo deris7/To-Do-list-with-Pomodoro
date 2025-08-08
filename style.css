@@ -1,0 +1,560 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --accent1: #a18cd1;
+  --accent2: #fbc2eb;
+  --text: rgba(255, 255, 255, 0.95);
+  --muted: rgba(255, 255, 255, 0.75);
+  --card-radius: 18px;
+  --shadow: 0 8px 40px rgba(10, 10, 10, 0.35);
+  --glass-blur: 12px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", system-ui, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+  background: #0f1724;
+}
+
+/* Liquid gradient background */
+/* .page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  filter: saturate(1.05);
+} */
+/* .liquid-blob {
+  position: absolute;
+  width: 1200px;
+  height: 1200px;
+  border-radius: 50%;
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.06)
+    );
+  transform: rotate(12deg);
+  mix-blend-mode: overlay;
+  filter: blur(60px) saturate(1.1);
+  animation: float 12s ease-in-out infinite;
+} */
+/* .liquid-blob:nth-child(2) {
+  width: 900px;
+  height: 900px;
+  right: -20%;
+  left: auto;
+  top: 10%;
+  background: radial-gradient(
+      circle at 70% 70%,
+      rgba(255, 255, 255, 0.08),
+      transparent 25%
+    ),
+    linear-gradient(60deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.05));
+  animation-duration: 18s;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(10px) rotate(6deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+} */
+
+/* container */
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.container {
+  width: 980px;
+  max-width: 96%;
+  max-height: 90vh;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-radius);
+  padding: 26px;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+header h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+#datetime {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#time-select,
+#filter,
+#sort,
+#clearAll,
+#priority,
+#deadline-mode {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: white;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* efek hover */
+#time-select:hover,
+#filter:hover,
+#clearAll:hover,
+#priority:hover,
+#sort:hover,
+#deadline-mode:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* efek fokus */
+#time-select:focus,
+#filter:focus,
+#priority:hover,
+#sort:focus,
+#deadline-mode:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* warna teks dropdown option */
+#time-select option,
+#filter option,
+#priority option,
+#sort option,
+#deadline-mode option {
+  color: black;
+}
+
+/* form */
+form#todo-form {
+  display: grid;
+  grid-template-columns: 1fr 160px 130px 120px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+input[type="text"],
+textarea,
+select,
+input[type="date"],
+input[type="time"] {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--text);
+  outline: none;
+}
+textarea {
+  min-height: 56px;
+  resize: vertical;
+  padding: 12px;
+}
+/* make description column wider: span full width when screen small */
+.desc {
+  grid-column: 1 / -1;
+}
+.small {
+  padding: 8px;
+}
+.add-button {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #081226;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* controls row */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.controls select {
+  padding: 8px;
+}
+
+/* lists */
+.lists {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+}
+.card {
+  max-height: 50vh;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+.card h2 {
+  margin: 0 0 8px 0;
+  color: var(--text);
+  font-size: 16px;
+}
+#detail-area {
+  color: white;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+ul.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 52vh;
+  overflow: auto;
+}
+
+.task-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  transition: transform 0.18s ease, opacity 0.25s ease;
+}
+.task-item.enter {
+  animation: taskIn 0.28s ease;
+}
+.task-item.leaving {
+  animation: taskOut 0.28s ease forwards;
+}
+@keyframes taskIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes taskOut {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+}
+.task-title {
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 6px 0;
+}
+.task-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 8px 0;
+  white-space: pre-wrap;
+}
+.meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.chip.high {
+  background: rgba(255, 107, 107, 0.22);
+  color: #ffebeb;
+}
+.chip.medium {
+  background: rgba(255, 209, 102, 0.12);
+  color: #fff5e6;
+}
+.chip.low {
+  background: rgba(106, 153, 78, 0.14);
+  color: #f2ffea;
+}
+.deadline {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+}
+.deadline.overdue {
+  background: rgba(255, 76, 76, 0.14);
+  color: #ffdcdc;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+.actions button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+.actions button:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* pomodoro */
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+}
+.pomodoro .timer {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 16px;
+}
+.pom-controls {
+  display: flex;
+  gap: 6px;
+}
+.tiny {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+/* Tombol Start (Hijau) */
+.btn-start {
+  background: rgba(0, 255, 128, 0.15);
+  border: 1px solid rgba(0, 255, 128, 0.3);
+  color: #7fffd4;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-start:hover {
+  background: rgba(0, 255, 128, 0.25);
+  border-color: rgba(0, 255, 128, 0.5);
+}
+
+/* Tombol Stop (Merah) */
+.btn-stop {
+  background: rgba(255, 64, 64, 0.15);
+  border: 1px solid rgba(255, 64, 64, 0.3);
+  color: #ffb6b6;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-stop:hover {
+  background: rgba(255, 64, 64, 0.25);
+  border-color: rgba(255, 64, 64, 0.5);
+}
+
+/* Tombol Skip (Kuning) */
+.btn-skip {
+  background: rgba(255, 215, 0, 0.15);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #fff7b0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-skip:hover {
+  background: rgba(255, 215, 0, 0.25);
+  border-color: rgba(255, 215, 0, 0.5);
+}
+
+/* responsiveness */
+@media (max-width: 900px) {
+  form#todo-form {
+    grid-template-columns: 1fr 120px 110px;
+  }
+  .lists {
+    grid-template-columns: 1fr;
+  }
+  .desc {
+    grid-column: 1/ -1;
+  }
+}
+/* Responsiveness */
+@media (max-width: 768px) {
+  .wrap {
+    padding: 20px;
+  }
+
+  .container {
+    padding: 16px;
+    max-height: unset; /* biar nggak terlalu sempit di mobile */
+  }
+
+  /* Header */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  header h1 {
+    font-size: 18px;
+  }
+  #datetime {
+    font-size: 12px;
+  }
+
+  /* Form */
+  form#todo-form {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  form#todo-form .desc {
+    grid-column: 1 / -1;
+  }
+  input[type="text"],
+  textarea,
+  select,
+  input[type="date"],
+  input[type="time"] {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .add-button {
+    width: 100%;
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  /* Controls */
+  .controls {
+    flex-wrap: wrap;
+  }
+  .controls select,
+  .controls button {
+    flex: 1 1 48%;
+  }
+
+  /* Lists */
+  .lists {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  ul.list {
+    max-height: none; /* biar panjang di mobile */
+  }
+  .card {
+    padding: 12px;
+  }
+
+  /* Task items */
+  .task-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .actions {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  /* Pomodoro */
+  .pomodoro .timer {
+    font-size: 14px;
+  }
+  .pom-controls {
+    flex-wrap: wrap;
+  }
+  .tiny {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 16px;
+  }
+  .add-button {
+    font-size: 14px;
+  }
+  .chip {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .deadline {
+    font-size: 11px;
+  }
+}

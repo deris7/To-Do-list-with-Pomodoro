@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>To-Do List with Pomodoro</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- <div class="page-bg">
+      <div class="liquid-blob"></div>
+      <div class="liquid-blob"></div>
+    </div> -->
+    <div class="wrap">
+      <div class="container">
+        <header>
+          <h1>To-Do List with Pomodoro</h1>
+          <div id="datetime">--</div>
+        </header>
+
+        <form id="todo-form">
+          <input
+            id="title"
+            type="text"
+            placeholder="Judul tugas (singkat)"
+            required
+          />
+          <select id="priority">
+            <option value="high">Tinggi</option>
+            <option value="medium">Sedang</option>
+            <option value="low">Rendah</option>
+          </select>
+          <select id="deadline-mode" title="Mode deadline">
+            <option value="none">Tidak ada deadline</option>
+            <option value="date">Tambahkan tanggal</option>
+            <option value="date_time">Tambahkan tanggal + waktu</option>
+          </select>
+          <button class="add-button">Tambah</button>
+
+          <textarea
+            id="description"
+            class="desc"
+            placeholder="Deskripsi Tugas (boleh kosong)"
+          ></textarea>
+
+          <input id="deadline-date" type="date" style="display: none" />
+          <select id="time-select" style="display: none">
+            <option value="00:00">00:00</option>
+            <option value="06:00">06:00</option>
+            <option value="07:00">07:00</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00">18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+            <option value="21:00">21:00</option>
+            <option value="22:00">22:00</option>
+          </select>
+        </form>
+
+        <div class="controls">
+          <select id="filter">
+            <option value="all">Semua</option>
+            <option value="pending">Belum Selesai</option>
+            <option value="done">Selesai</option>
+          </select>
+          <select id="sort">
+            <option value="priority">Urutkan: Prioritas</option>
+            <option value="deadline">Urutkan: Deadline</option>
+          </select>
+          <div style="flex: 1"></div>
+          <button id="clearAll" title="Hapus semua tugas">Hapus Semua</button>
+        </div>
+
+        <div class="lists">
+          <div class="card">
+            <h2>Tugas</h2>
+            <ul id="task-list" class="list"></ul>
+          </div>
+
+          <div class="card">
+            <h2>POMODORO</h2>
+            <div id="detail-area">Pilih tugas untuk memulai Pomodoro.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
